@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="hero">
+    <div class="hero-text" style="flex:2">
+      <h1>教科書を整理・保管しよう</h1>
+      <p>お気に入りの教科書をいつでもここで管理。ファイルの保管やダウンロードが簡単にできます。</p>
+      <a class="btn btn-primary me-2" href="/add">教科書を登録</a>
+      <a class="btn btn-outline-secondary" href="/">ライブラリを見る</a>
+    </div>
+    <div style="flex:1">
+      <img src="https://images.unsplash.com/photo-1515165562835-c1b5e3a3b3b7?auto=format&fit=crop&w=600&q=60" alt="hero" style="width:100%;border-radius:8px;box-shadow:0 8px 24px rgba(18,38,63,0.08)">
+    </div>
+  </div>
+
+  <div class="cards-row">
+    <div class="card-slim">
+      <h5>あなたのライブラリ</h5>
+      <p class="text-muted">登録済みの教科書を一覧できます。</p>
+    </div>
+    <div class="card-slim">
+      <h5>簡易管理</h5>
+      <p class="text-muted">ファイル添付、説明、ISBN を保存できます。</p>
+    </div>
+    <div class="card-slim">
+      <h5>拡張可能</h5>
+      <p class="text-muted">検索やタグ、ユーザー認証の追加が可能です。</p>
+    </div>
+  </div>
+
+  <h4 class="mt-4">カテゴリで探す</h4>
+  <div class="category-grid">
+    <div class="category">数学</div>
+    <div class="category">外国語</div>
+    <div class="category">理学</div>
+    <div class="category">社会</div>
+  </div>
+
+  <div class="library-list">
+    <h4 class="mt-4">保管済み教科書</h4>
+    {% if books %}
+      {% for b in books %}
+        <div class="list-group-item d-flex justify-content-between align-items-start">
+          <div>
+            <h5 class="mb-1">{{ b['title'] }}</h5>
+            <div class="text-muted">著者: {{ b['author'] or '-' }} ・ ISBN: {{ b['isbn'] or '-' }}</div>
+            <p class="mb-1">{{ b['description'] or '' }}</p>
+          </div>
+          <div class="text-end">
+            {% if b['filename'] %}
+              <a class="btn btn-sm btn-primary" href="/download/{{ b['id'] }}">ダウンロード</a>
+            {% endif %}
+            <div class="text-muted mt-2">ID: {{ b['id'] }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted">教科書はまだ登録されていません。まずは「教科書を登録」ボタンから追加してください。</p>
+    {% endif %}
+  </div>
+
+{% endblock %}

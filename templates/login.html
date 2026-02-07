@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card-slim" style="max-width:480px;margin:0 auto">
+    <h3>ログイン</h3>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">ユーザー名</label>
+        <input class="form-control" name="username" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">パスワード</label>
+        <input class="form-control" type="password" name="password" required>
+      </div>
+      <button class="btn btn-primary" type="submit">ログイン</button>
+      <a class="btn btn-link" href="/register">新規登録</a>
+    </form>
+  </div>
+{% endblock %}
